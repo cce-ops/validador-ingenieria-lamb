@@ -25,7 +25,7 @@
         $("vanes").innerHTML=metricas([["VAN sin financiación",fmt(r.van_sin)+" €"],["VAN con financiación",fmt(r.van_con)+" €"],["Δ VAN (Con − Sin)",fmt(r.diferencia)+" €"]])+
           '<p class="small">'+(r.diferencia>0?'El préstamo <strong>mejora</strong> el VAN → conviene pedir crédito.':(r.diferencia<0?'El préstamo <strong>empeora</strong> el VAN → mejor pagar al contado.':'Ambos dan igual VAN → indiferente.'))+'</p>';
         $("conclusion").innerHTML=r.conclusion;
-        $("comparativa").innerHTML=metricas([["TIR del proyecto (ejercicio)",(r.tir_proyecto*100).toFixed(2)+" %"],["Coste de la financiación (TIN)",r.desglose.tin.toFixed(1)+" %"]]);
+        $("comparativa").innerHTML=metricas([["TIR de referencia del proyecto",(r.tir_proyecto*100).toFixed(2)+" %"],["Coste de la financiación (TIN)",r.desglose.tin.toFixed(1)+" %"]]);
         $("recomendacion").innerHTML=r.recomendacion;
         var c=$("grafica"),ctx=c.getContext("2d"),w=c.width=c.parentElement.clientWidth||800,h=c.height=250;
         ctx.clearRect(0,0,w,h);

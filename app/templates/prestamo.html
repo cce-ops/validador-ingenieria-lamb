@@ -5,7 +5,7 @@
 {% block content %}
 {% include "nav.html" %}
 <div class="card">
-  <p class="small">Introduce las condiciones del préstamo. La app construye el cuadro de amortización, calcula la TAE y permite certificar tu ejercicio.</p>
+  <p class="small">Introduce las condiciones del préstamo. La app construye el cuadro de amortización y calcula la TAE y la cuota periódica.</p>
   <details class="ayuda"><summary>ℹ️ Ayuda y fórmulas</summary>
     <div class="formula">Im = i_m / m<br>TAE = (1 + i_m/m)^m − 1<br>a = C₀ · Im / [1 − (1 + Im)^−n]<br>Yr = R_{r−1} · Im · Ar = a − Yr · Rr = R_{r−1} − Ar</div>
     <p class="small"><strong>TIN</strong>: tipo nominal anual declarado por el banco. <strong>Im</strong>: tipo efectivo por periodo. <strong>TAE</strong>: tipo efectivo anual con capitalización, permite comparar préstamos. <strong>n</strong>: años × m. Equivale a <span class="mono">=PAGO(Im; n; −C0)</span> en Excel.</p>
