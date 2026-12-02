@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Validador —selector{% endblock %}
+{% block header_title %}💶 Validador Financiero y de Costes{% endblock %}
+{% block header_sub %}Autocertificación para el alumnado de Projectes d'Enginyeria{% endblock %}
+{% block content %}
+<div class="card">
+  <div style="font-size:14px;font-weight:700;margin-bottom:10px">Herramientas disponibles</div>
+  <div class="grid">
+    <div class="card"><strong>💶 PHD y Tarifa Final</strong><p class="small">Precio Hora Directa, PHT y tarifa con/sin IVA.</p><a class="btn btn-sm pri" style="text-decoration:none;display:inline-block" href="{{ '/demo/phd-tarifa' if session_token=='demo' else '/tools/phd-tarifa' }}?session={{ session_token }}">Abrir</a></div>
+    <div class="card"><strong>🏦 Préstamo Francés y TAE</strong><p class="small">Cuota, cuadro de amortización y equivalencia TIN↔TAE.</p><a class="btn btn-sm pri" style="text-decoration:none;display:inline-block" href="{{ '/demo/prestamo' if session_token=='demo' else '/tools/prestamo' }}?session={{ session_token }}">Abrir</a></div>
+    <div class="card"><strong>⚖️ Punto de Equilibrio</strong><p class="small">PE clásico y con beneficio objetivo.</p><a class="btn btn-sm pri" style="text-decoration:none;display:inline-block" href="{{ '/demo/punto-equilibrio' if session_token=='demo' else '/tools/punto-equilibrio' }}?session={{ session_token }}">Abrir</a></div>
+    <div class="card"><strong>💰 Financiación y VAN</strong><p class="small">Comparar al contado vs préstamo.</p><a class="btn btn-sm pri" style="text-decoration:none;display:inline-block" href="{{ '/demo/financiacion' if session_token=='demo' else '/tools/financiacion' }}?session={{ session_token }}">Abrir</a></div>
+    <div class="card"><strong>💰 Costes / Restaurante</strong><p class="small">PHD, δ, α, PE, beneficio, IS y PR.</p><a class="btn btn-sm pri" style="text-decoration:none;display:inline-block" href="{{ '/demo/restaurante' if session_token=='demo' else '/tools/restaurante' }}?session={{ session_token }}">Abrir</a></div>
+  </div>
+</div>
+{% endblock %}
