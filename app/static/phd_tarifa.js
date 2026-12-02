@@ -11,9 +11,7 @@
       ocd:parseFloat($("ocd").value)||0, h:parseFloat($("h").value)||1,
       alfa:parseFloat($("alfa").value)||1, delta:parseFloat($("delta").value)||0,
       m:parseFloat($("m").value)||0, tis:parseFloat($("tis").value)||0,
-      iva:parseFloat($("iva").value)||0,
-      usuario:{phd:parseFloat($("u_phd").value)||0, pht:parseFloat($("u_pht").value)||0,
-               tarifa_sin_iva:parseFloat($("u_tf").value)||0, tarifa_con_iva:parseFloat($("u_tfiva").value)||0}
+      iva:parseFloat($("iva").value)||0
     };
     fetch(base+"/phd-tarifa/calcular",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)})
       .then(function(r){return r.json();})
@@ -28,16 +26,8 @@
           "<strong>PHT</strong> = (1 + "+d.delta+") × "+d.alfa+" × "+fmt(r.phd)+" = <strong>"+fmt(r.pht)+" €/h</strong><br>"+
           "<strong>Tarifa sin IVA</strong> = "+fmt(r.pht)+" × [1 + "+(d.m/100).toFixed(2)+"(1 + "+(d.tis/100).toFixed(2)+")] = "+fmt(r.pht)+" + "+fmt(r.beneficio)+" + "+fmt(r.is)+" = <strong>"+fmt(r.tarifa_sin_iva)+" €/h</strong><br>"+
           "<strong>Tarifa con IVA</strong> = "+fmt(r.tarifa_sin_iva)+" × (1 + "+(d.iva/100).toFixed(2)+") = <strong>"+fmt(r.tarifa_con_iva)+" €/h</strong>";
-        mostrarCert(r.certificacion);
       });
   };
-  function mostrarCert(c){
-    if(!c) return;
-    var el=$("cert");
-    if(c.ok===true) el.innerHTML='<div class="cert-ok">🎉 '+c.mensaje+'</div>';
-    else if(c.ok===false) el.innerHTML='<div class="cert-bad">❌ '+c.mensaje+'<br>'+c.errores.map(function(e){return "• "+e;}).join("<br>")+'</div>';
-    else el.innerHTML='<div class="cert-info">'+c.mensaje+'</div>';
-  }
   window.calc = window.app.PhdTarifa;
   document.addEventListener("DOMContentLoaded",function(){window.calc();});
 })();

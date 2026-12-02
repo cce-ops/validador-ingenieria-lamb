@@ -8,8 +8,7 @@
 
   window.app.Prestamo = function(){
     var b={c0:parseFloat($("c0").value)||0, tin:parseFloat($("tin").value)||0,
-           m:parseInt($("m").value), anos:parseFloat($("anos").value)||0,
-           usuario:{cuota:parseFloat($("u_a").value)||0, tae:parseFloat($("u_tae").value)||0}};
+           m:parseInt($("m").value), anos:parseFloat($("anos").value)||0};
     fetch(base+"/prestamo/calcular",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)})
       .then(function(r){return r.json();})
       .then(function(r){
@@ -21,7 +20,7 @@
         var cap = r.capitalizacion===12?"mensual":(r.capitalizacion===4?"trimestral":"anual");
         $("equivalencia").innerHTML="TIN "+r.desglose.tin+" % nominal con capitalización "+cap+" (m = "+r.capitalizacion+") → <strong>TAE = "+(r.tae*100).toFixed(2)+" %</strong>. Es el tipo efectivo anual real; úsalo para comparar préstamos.";
         $("mostrar").max=Math.max(5,r.amortizacion.length-1);
-        renderTabla(); renderGrafica(); mostrarCert(r.certificacion);
+        renderTabla(); renderGrafica();
       });
   };
 
@@ -61,12 +60,6 @@
     ctx.fillText("Deuda pendiente (azul) · Capital (verde) · Intereses (rojo)",x0,20);
   }
 
-  function mostrarCert(c){
-    if(!c)return;var el=$("cert");
-    if(c.ok===true)el.innerHTML='<div class="cert-ok">🎉 '+c.mensaje+'</div>';
-    else if(c.ok===false)el.innerHTML='<div class="cert-bad">❌ '+c.mensaje+'<br>'+c.errores.map(function(e){return "• "+e;}).join("<br>")+'</div>';
-    else el.innerHTML='<div class="cert-info">'+c.mensaje+'</div>';
-  }
   window.calc=window.app.Prestamo;
   document.addEventListener("DOMContentLoaded",function(){window.calc();});
 })();

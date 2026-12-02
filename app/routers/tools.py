@@ -106,7 +106,6 @@ async def demo_phd_calcular(request: Request):
         float(b.get("h", 1)) or 1, float(b.get("alfa", 1)), float(b.get("delta", 0)),
         float(b.get("m", 0)), float(b.get("tis", 0)), float(b.get("iva", 0)),
     )
-    res["certificacion"] = calc.certificar_phd_tarifa(res, b.get("usuario", {}))
     return JSONResponse(res)
 
 @router.post("/demo/prestamo/calcular")
@@ -115,7 +114,6 @@ async def demo_prestamo_calcular(request: Request):
     res = calc.calcular_prestamo(
         float(b.get("c0", 0)), float(b.get("tin", 0)), int(b.get("m", 12)), float(b.get("anos", 0)),
     )
-    res["certificacion"] = calc.certificar_prestamo(res, b.get("usuario", {}))
     return JSONResponse(res)
 
 @router.post("/demo/punto-equilibrio/calcular")
@@ -124,7 +122,6 @@ async def demo_pe_calcular(request: Request):
     res = calc.calcular_punto_equilibrio(
         float(b.get("cf", 0)), float(b.get("p", 0)), float(b.get("cv", 0)), float(b.get("bo", 0)),
     )
-    res["certificacion"] = calc.certificar_punto_equilibrio(res, b.get("usuario", {}))
     return JSONResponse(res)
 
 @router.post("/demo/financiacion/calcular")
@@ -156,7 +153,6 @@ async def phd_calcular(request: Request):
         float(b.get("h", 1)) or 1, float(b.get("alfa", 1)), float(b.get("delta", 0)),
         float(b.get("m", 0)), float(b.get("tis", 0)), float(b.get("iva", 0)),
     )
-    res["certificacion"] = calc.certificar_phd_tarifa(res, b.get("usuario", {}))
     return JSONResponse(res)
 
 @router.post("/tools/prestamo/calcular")
@@ -166,7 +162,6 @@ async def prestamo_calcular(request: Request):
     res = calc.calcular_prestamo(
         float(b.get("c0", 0)), float(b.get("tin", 0)), int(b.get("m", 12)), float(b.get("anos", 0)),
     )
-    res["certificacion"] = calc.certificar_prestamo(res, b.get("usuario", {}))
     return JSONResponse(res)
 
 @router.post("/tools/punto-equilibrio/calcular")
@@ -176,7 +171,6 @@ async def pe_calcular(request: Request):
     res = calc.calcular_punto_equilibrio(
         float(b.get("cf", 0)), float(b.get("p", 0)), float(b.get("cv", 0)), float(b.get("bo", 0)),
     )
-    res["certificacion"] = calc.certificar_punto_equilibrio(res, b.get("usuario", {}))
     return JSONResponse(res)
 
 @router.post("/tools/financiacion/calcular")

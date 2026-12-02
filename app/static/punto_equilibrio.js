@@ -6,7 +6,7 @@
   var fmt = function(v){return Number(v).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2});};
   window.app.PuntoEquilibrio=function(){
     var b={cf:parseFloat($("cf").value)||0,p:parseFloat($("p").value)||0,cv:parseFloat($("cv").value)||0,
-           bo:parseFloat($("bo").value)||0,usuario:{pe:parseFloat($("u_pe").value)||0}};
+           bo:parseFloat($("bo").value)||0};
     fetch(base+"/punto-equilibrio/calcular",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)})
       .then(function(r){return r.json();})
       .then(function(r){
@@ -18,10 +18,6 @@
           $("objetivo").innerHTML='<div class="grid"><div class="metric"><div class="lbl">PE con beneficio '+fmt(r.desglose.bo)+' €</div><div class="val">'+fmt(r.pe_objetivo)+' uds/año</div></div><div class="metric"><div class="lbl">Ingresos necesarios en PE objetivo</div><div class="val">'+fmt(r.ingresos_pe_objetivo)+' €</div></div></div>';
         } else $("objetivo").innerHTML="";
         $("aviso").innerHTML = r.no_alcanzable ? '<div class="cert-bad">El coste variable unitario es ≥ al precio de venta: margen nulo o negativo, nunca se cubre el punto de equilibrio.</div>' : '';
-        var c=r.certificacion,el=$("cert");
-        if(c.ok===true)el.innerHTML='<div class="cert-ok">🎉 '+c.mensaje+'</div>';
-        else if(c.ok===false)el.innerHTML='<div class="cert-bad">❌ '+c.mensaje+'<br>'+c.errores.map(function(e){return "• "+e;}).join("<br>")+'</div>';
-        else el.innerHTML='<div class="cert-info">'+c.mensaje+'</div>';
       });
   };
   window.calc=window.app.PuntoEquilibrio;

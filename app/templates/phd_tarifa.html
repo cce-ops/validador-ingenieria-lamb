@@ -33,18 +33,6 @@
   <div id="desglose" class="result-note" style="margin-top:12px">—</div>
 </div>
 
-<div class="card">
-  <div class="chart-title">✅ Certifica tu ejercicio <span class="help-q" title="Introduce los valores que tú has obtenido; la app compara con ±0,01 € de tolerancia.">?</span></div>
-  <p class="small">Introduce los valores que tú has obtenido y la app te dirá si coinciden (tolerancia ±0,01 €).</p>
-  <div class="grid">
-    <div><label>Tu PHD (€/h)</label><input id="u_phd" type="number" step="0.01" value="0" /></div>
-    <div><label>Tu PHT (€/h)</label><input id="u_pht" type="number" step="0.01" value="0" /></div>
-    <div><label>Tu Tarifa sin IVA (€/h)</label><input id="u_tf" type="number" step="0.01" value="0" /></div>
-    <div><label>Tu Tarifa con IVA (€/h)</label><input id="u_tfiva" type="number" step="0.01" value="0" /></div>
-  </div>
-  <div id="cert" style="margin-top:10px"></div>
-</div>
-
 <script>window.sessionToken = {{ session_token|tojson }};</script>
 <script src="/static/phd_tarifa.js"></script>
 {% endblock %}

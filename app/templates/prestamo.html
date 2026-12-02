@@ -39,14 +39,6 @@
   <canvas id="grafica" style="width:100%;height:300px"></canvas>
 </div>
 
-<div class="card">
-  <div class="chart-title">✅ Certifica tu ejercicio <span class="help-q" title="Tolerancia ±0,01 € en la cuota y ±0,01 pp en la TAE.">?</span></div>
-  <div class="grid">
-    <div><label>Tu cuota a (€)</label><input id="u_a" type="number" step="0.01" value="0" /></div>
-    <div><label>Tu TAE (%)</label><input id="u_tae" type="number" step="0.01" value="0" /></div>
-  </div>
-  <div id="cert" style="margin-top:10px"></div>
-</div>
 <script>window.sessionToken = {{ session_token|tojson }};</script>
 <script src="/static/prestamo.js"></script>
 {% endblock %}
