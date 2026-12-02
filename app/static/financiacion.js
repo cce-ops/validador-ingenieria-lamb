@@ -1,6 +1,7 @@
 /* Financiación y VAN con préstamo */
 (function(){
   var $ = function(id){return document.getElementById(id);};
+  window.app = window.app || {};
   var base = window.sessionToken === "demo" ? "/demo" : "/tools";
   var fmt = function(v){return Number(v).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2});};
   function metricas(items){return items.map(function(x){return '<div class="metric"><div class="lbl">'+x[0]+'</div><div class="val">'+x[1]+'</div></div>';}).join("");}
