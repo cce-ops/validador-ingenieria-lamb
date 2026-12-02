@@ -32,5 +32,6 @@
   <div class="grid"><div><label>Tu PE (unidades/año)</label><input id="u_pe" type="number" step="0.01" value="0" /></div></div>
   <div id="cert" style="margin-top:10px"></div>
 </div>
+<script>window.sessionToken = {{ session_token|tojson }};</script>
 <script src="/static/punto_equilibrio.js"></script>
 {% endblock %}
